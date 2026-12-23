@@ -1,6 +1,8 @@
 package com.ankit.wallet.controller;
 
 import com.ankit.wallet.dto.*;
+import com.ankit.wallet.dto.wallte.TopUpRequest;
+import com.ankit.wallet.dto.wallte.TopUpResponse;
 import com.ankit.wallet.service.WalletService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -22,7 +24,7 @@ public class WalletController {
     }
 
     @PostMapping
-    public ResponseEntity<AddBalanceResponse> addBalance(@RequestBody AddBalanceRequest request) {
+    public ResponseEntity<TopUpResponse> addBalance(@RequestBody TopUpRequest request) {
         return ResponseEntity.ok(service.addBalance(request));
     }
 

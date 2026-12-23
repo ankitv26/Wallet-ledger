@@ -4,10 +4,10 @@ import com.ankit.wallet.dto.LoginRequest;
 import com.ankit.wallet.dto.LoginResponse;
 import com.ankit.wallet.dto.SignupRequest;
 import com.ankit.wallet.dto.SignupResponse;
-import com.ankit.wallet.entity.AppUser;
+import com.ankit.wallet.entity.User;
 import com.ankit.wallet.entity.RefreshToken;
 import com.ankit.wallet.jwt.JwtUtil;
-import com.ankit.wallet.repository.AuthRepository;
+import com.ankit.wallet.repository.UserRepository;
 import com.ankit.wallet.service.AuthService;
 import com.ankit.wallet.service.RefreshService;
 import lombok.RequiredArgsConstructor;
@@ -28,7 +28,7 @@ import java.util.Objects;
 @RequiredArgsConstructor
 public class AuthServiceImpl implements AuthService {
 
-    private final AuthRepository repository;
+    private final UserRepository repository;
     private final PasswordEncoder passwordEncoder;
     private final JwtUtil jwtUtil;
     private final AuthenticationManager authenticationManager;
@@ -37,7 +37,7 @@ public class AuthServiceImpl implements AuthService {
     @CacheEvict(value = "auth")
     @Override
     public SignupResponse signup(SignupRequest request) {
-        AppUser user = AppUser.builder()
+        User user = User.builder()
                 .fName(request.fName())
                 .lName(request.lName())
                 .phone(request.phone())
@@ -46,7 +46,7 @@ public class AuthServiceImpl implements AuthService {
                 .role("USER")
                 .build();
 
-        AppUser saved = repository.save(user);
+        User saved = repository.save(user);
 
         return SignupResponse.builder()
                 .id(saved.getId())
@@ -61,7 +61,7 @@ public class AuthServiceImpl implements AuthService {
     @Override
     @Cacheable(value = "user")
     public SignupResponse getUserById(Long id) {
-        AppUser saved = repository.findById(id).orElseThrow(() -> new UsernameNotFoundException("user not found"));
+        User saved = repository.findById(id).orElseThrow(() -> new UsernameNotFoundException("user not found"));
         return SignupResponse.builder()
                 .id(saved.getId())
                 .fName(saved.getFName())

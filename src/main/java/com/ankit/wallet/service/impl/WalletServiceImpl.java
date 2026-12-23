@@ -1,17 +1,18 @@
 package com.ankit.wallet.service.impl;
 
 import com.ankit.wallet.dto.*;
-import com.ankit.wallet.entity.AppUser;
-import com.ankit.wallet.entity.Transfers;
-import com.ankit.wallet.entity.Wallets;
-import com.ankit.wallet.repository.AuthRepository;
-import com.ankit.wallet.repository.TransfersRepository;
-import com.ankit.wallet.repository.WalletsRepository;
+import com.ankit.wallet.dto.wallte.TopUpRequest;
+import com.ankit.wallet.dto.wallte.TopUpResponse;
+import com.ankit.wallet.entity.User;
+import com.ankit.wallet.entity.Transfer;
+import com.ankit.wallet.entity.Wallet;
+import com.ankit.wallet.repository.UserRepository;
+import com.ankit.wallet.repository.TransferRepository;
+import com.ankit.wallet.repository.WalletRepository;
 import com.ankit.wallet.service.WalletService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,9 +23,9 @@ import java.util.List;
 @RequiredArgsConstructor
 public class WalletServiceImpl implements WalletService {
 
-    private final WalletsRepository repository;
-    private final AuthRepository authRepository;
-    private final TransfersRepository transfersRepository;
+    private final WalletRepository repository;
+    private final UserRepository userRepository;
+    private final TransferRepository transferRepository;
 
 
     @Override
@@ -34,11 +35,11 @@ public class WalletServiceImpl implements WalletService {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
         String email = authentication.getName();
-        AppUser user = authRepository.findByEmail(email)
+        User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new UsernameNotFoundException("user not found "));
-        Wallets sender = repository.findByUser(user).orElseThrow(
+        Wallet sender = repository.findByUser(user).orElseThrow(
                 () -> new UsernameNotFoundException("user not found"));
-        Wallets receiver = repository.findById(request.receiverId()).orElseThrow(
+        Wallet receiver = repository.findById(request.receiverId()).orElseThrow(
                 () -> new UsernameNotFoundException("user not found"));
 
         if (sender.getBalance() < request.amount()) {
@@ -48,50 +49,50 @@ public class WalletServiceImpl implements WalletService {
         receiver.setBalance(receiver.getBalance() + request.amount());
 
 
-        Wallets senderNew = repository.save(sender);
-        Wallets receiverNew = repository.save(receiver);
+        Wallet senderNew = repository.save(sender);
+        Wallet receiverNew = repository.save(receiver);
 
         Long senderId = senderNew.getId();
         Long receiverId = receiverNew.getId();
 
-        Transfers transaction = Transfers.builder()
+        Transfer transaction = Transfer.builder()
                 .senderId(senderId)
                 .receiverId(receiverId)
                 .amount(request.amount())
                 .build();
-        transfersRepository.save(transaction);
+        transferRepository.save(transaction);
         return new SendResponse("payment Success");
     }
 
     @Override
     @Transactional
-    public AddBalanceResponse addBalance(AddBalanceRequest request) {
+    public TopUpResponse addBalance(TopUpRequest request) {
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         assert authentication != null;
         String email = authentication.getName();
-        AppUser user = authRepository.findByEmail(email)
+        User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new UsernameNotFoundException("user not found"));
 
-        Wallets wallets = repository.findByUser(user).orElseGet(() -> Wallets.builder()
+        Wallet wallet = repository.findByUser(user).orElseGet(() -> Wallet.builder()
                 .user(user)
                 .balance(0L)
                 .build());
 
-        wallets.setBalance(wallets.getBalance() + request.balance());
+        wallet.setBalance(wallet.getBalance() + request.balance());
 
 
-        Wallets save = repository.save(wallets);
+        Wallet save = repository.save(wallet);
 
-        return new AddBalanceResponse(save.getBalance());
+        return new TopUpResponse(save.getBalance());
     }
 
     @Override
     public WalletResponse getWalletById(Long id) {
-        Wallets wallets = repository.findById(id)
+        Wallet wallet = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("wallet not found "));
-        AppUser user = wallets.getUser();
-        UserResponse userResponse = UserResponse.builder()
+        User user = wallet.getUser();
+        UserProfileResponse userProfileResponse = UserProfileResponse.builder()
                 .id(user.getId())
                 .fName(user.getFName())
                 .lName(user.getLName())
@@ -100,18 +101,18 @@ public class WalletServiceImpl implements WalletService {
                 .role(user.getRole())
                 .build();
         return WalletResponse.builder()
-                .id(wallets.getId())
-                .balance(wallets.getBalance())
-                .user(userResponse)
+                .id(wallet.getId())
+                .balance(wallet.getBalance())
+                .user(userProfileResponse)
                 .build();
     }
 
     @Override
     public WalletResponse getCurrentBalance(Long id) {
-        Wallets wallets = repository.findById(id)
+        Wallet wallet = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("wallet not found "));
-        AppUser user = wallets.getUser();
-        UserResponse userResponse = UserResponse.builder()
+        User user = wallet.getUser();
+        UserProfileResponse userProfileResponse = UserProfileResponse.builder()
                 .id(user.getId())
                 .fName(user.getFName())
                 .lName(user.getLName())
@@ -119,7 +120,7 @@ public class WalletServiceImpl implements WalletService {
                 .phone(user.getPhone())
                 .role(user.getRole())
                 .build();
-        return WalletResponse.builder().id(wallets.getId()).balance(wallets.getBalance()).user(userResponse ).build();
+        return WalletResponse.builder().id(wallet.getId()).balance(wallet.getBalance()).user(userProfileResponse).build();
     }
 
     @Override
@@ -127,20 +128,20 @@ public class WalletServiceImpl implements WalletService {
 
         return  repository.findAll()
                 .stream()
-                .map(wallets -> {
-                    UserResponse userResponse = UserResponse.builder()
-                            .id(wallets.getUser().getId())
-                            .fName(wallets.getUser().getFName())
-                            .lName(wallets.getUser().getLName())
-                            .email(wallets.getUser().getEmail())
-                            .phone(wallets.getUser().getPhone())
-                            .role(wallets.getUser().getRole())
+                .map(wallet -> {
+                    UserProfileResponse userProfileResponse = UserProfileResponse.builder()
+                            .id(wallet.getUser().getId())
+                            .fName(wallet.getUser().getFName())
+                            .lName(wallet.getUser().getLName())
+                            .email(wallet.getUser().getEmail())
+                            .phone(wallet.getUser().getPhone())
+                            .role(wallet.getUser().getRole())
                             .build();
 
                     return WalletResponse.builder()
-                            .id(wallets.getId())
-                            .balance(wallets.getBalance())
-                            .user(userResponse)
+                            .id(wallet.getId())
+                            .balance(wallet.getBalance())
+                            .user(userProfileResponse)
                             .build();
                 }).toList();
     }

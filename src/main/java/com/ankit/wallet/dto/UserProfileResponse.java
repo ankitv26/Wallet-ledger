@@ -1,14 +1,12 @@
 package com.ankit.wallet.dto;
 
 import lombok.Builder;
-import lombok.NoArgsConstructor;
-import lombok.Value;
 
 import java.io.Serializable;
 
 
 @Builder
-public record UserResponse (
+public record UserProfileResponse(
         Long id,
         String fName,
         String lName,
