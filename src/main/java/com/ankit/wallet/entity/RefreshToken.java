@@ -26,7 +26,7 @@ public class RefreshToken {
     @JsonFormat(pattern = "dd-MM-yyyy hh:mm:ss a")
     private Instant createdAt;
     @UpdateTimestamp
-    @Column(name = "update_at")
+    @Column(name = "updated_at")
     @JsonFormat(pattern = "dd-MM-yyyy hh:mm:ss a")
     private Instant updatedAt;
 
