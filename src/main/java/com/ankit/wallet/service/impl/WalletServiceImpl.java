@@ -1,13 +1,16 @@
 package com.ankit.wallet.service.impl;
 
-import com.ankit.wallet.dto.*;
+import com.ankit.wallet.dto.SendRequest;
+import com.ankit.wallet.dto.SendResponse;
+import com.ankit.wallet.dto.UserProfileResponse;
+import com.ankit.wallet.dto.WalletResponse;
 import com.ankit.wallet.dto.wallte.TopUpRequest;
 import com.ankit.wallet.dto.wallte.TopUpResponse;
-import com.ankit.wallet.entity.User;
 import com.ankit.wallet.entity.Transfer;
+import com.ankit.wallet.entity.User;
 import com.ankit.wallet.entity.Wallet;
-import com.ankit.wallet.repository.UserRepository;
 import com.ankit.wallet.repository.TransferRepository;
+import com.ankit.wallet.repository.UserRepository;
 import com.ankit.wallet.repository.WalletRepository;
 import com.ankit.wallet.service.WalletService;
 import lombok.RequiredArgsConstructor;
@@ -42,9 +45,11 @@ public class WalletServiceImpl implements WalletService {
         Wallet receiver = repository.findById(request.receiverId()).orElseThrow(
                 () -> new UsernameNotFoundException("user not found"));
 
-        if (sender.getBalance() < request.amount()) {
-            throw new RuntimeException("invalide balance nhi h");
-        }
+        if (sender.getId().equals(receiver.getId()))
+            throw new RuntimeException("self transfer is not allow");
+        if (sender.getBalance() < request.amount())
+            throw new RuntimeException("invalid balance nhi h");
+
         sender.setBalance(sender.getBalance() - request.amount());
         receiver.setBalance(receiver.getBalance() + request.amount());
 
@@ -120,13 +125,17 @@ public class WalletServiceImpl implements WalletService {
                 .phone(user.getPhone())
                 .role(user.getRole())
                 .build();
-        return WalletResponse.builder().id(wallet.getId()).balance(wallet.getBalance()).user(userProfileResponse).build();
+        return WalletResponse.builder()
+                .id(wallet.getId())
+                .balance(wallet.getBalance())
+                .user(userProfileResponse)
+                .build();
     }
 
     @Override
     public List<WalletResponse> getAllWallets() {
 
-        return  repository.findAll()
+        return repository.findAll()
                 .stream()
                 .map(wallet -> {
                     UserProfileResponse userProfileResponse = UserProfileResponse.builder()
