@@ -1,4 +1,4 @@
-package com.ankit.wallet.dto;
+package com.ankit.wallet.dto.auth;
 
 import jakarta.validation.constraints.NotBlank;
 

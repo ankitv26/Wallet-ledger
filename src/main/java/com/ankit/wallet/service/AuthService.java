@@ -1,9 +1,9 @@
 package com.ankit.wallet.service;
 
-import com.ankit.wallet.dto.LoginRequest;
-import com.ankit.wallet.dto.LoginResponse;
-import com.ankit.wallet.dto.SignupRequest;
-import com.ankit.wallet.dto.SignupResponse;
+import com.ankit.wallet.dto.auth.LoginRequest;
+import com.ankit.wallet.dto.auth.LoginResponse;
+import com.ankit.wallet.dto.auth.SignupRequest;
+import com.ankit.wallet.dto.auth.SignupResponse;
 
 public interface AuthService {
     SignupResponse signup(SignupRequest request);

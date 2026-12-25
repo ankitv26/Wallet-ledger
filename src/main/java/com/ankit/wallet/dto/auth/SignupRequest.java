@@ -1,8 +1,7 @@
-package com.ankit.wallet.dto;
+package com.ankit.wallet.dto.auth;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Pattern;
 
 import java.io.Serializable;
 

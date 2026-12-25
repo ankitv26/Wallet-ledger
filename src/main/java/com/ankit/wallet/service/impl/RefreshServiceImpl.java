@@ -1,7 +1,7 @@
 package com.ankit.wallet.service.impl;
 
-import com.ankit.wallet.dto.RefreshRequest;
-import com.ankit.wallet.dto.RefreshResponse;
+import com.ankit.wallet.dto.auth.RefreshRequest;
+import com.ankit.wallet.dto.auth.RefreshResponse;
 import com.ankit.wallet.entity.User;
 import com.ankit.wallet.entity.RefreshToken;
 import com.ankit.wallet.jwt.JwtUtil;

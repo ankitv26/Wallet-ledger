@@ -1,9 +1,9 @@
 package com.ankit.wallet.service.impl;
 
-import com.ankit.wallet.dto.LoginRequest;
-import com.ankit.wallet.dto.LoginResponse;
-import com.ankit.wallet.dto.SignupRequest;
-import com.ankit.wallet.dto.SignupResponse;
+import com.ankit.wallet.dto.auth.LoginRequest;
+import com.ankit.wallet.dto.auth.LoginResponse;
+import com.ankit.wallet.dto.auth.SignupRequest;
+import com.ankit.wallet.dto.auth.SignupResponse;
 import com.ankit.wallet.entity.User;
 import com.ankit.wallet.entity.RefreshToken;
 import com.ankit.wallet.jwt.JwtUtil;

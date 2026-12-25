@@ -1,6 +1,6 @@
 package com.ankit.wallet.controller;
 
-import com.ankit.wallet.dto.TransactionResponse;
+import com.ankit.wallet.dto.transaction.TransactionResponse;
 import com.ankit.wallet.service.TransfersService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

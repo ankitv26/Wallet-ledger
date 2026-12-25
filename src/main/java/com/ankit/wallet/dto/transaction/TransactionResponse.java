@@ -1,8 +1,7 @@
-package com.ankit.wallet.dto;
+package com.ankit.wallet.dto.transaction;
 
 import lombok.Builder;
 
-import java.time.Instant;
 import java.time.LocalDateTime;
 
 @Builder

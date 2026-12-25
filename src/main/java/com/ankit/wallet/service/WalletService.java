@@ -1,6 +1,8 @@
 package com.ankit.wallet.service;
 
-import com.ankit.wallet.dto.*;
+import com.ankit.wallet.dto.transaction.SendRequest;
+import com.ankit.wallet.dto.transaction.SendResponse;
+import com.ankit.wallet.dto.transaction.WalletResponse;
 import com.ankit.wallet.dto.wallte.TopUpRequest;
 import com.ankit.wallet.dto.wallte.TopUpResponse;
 

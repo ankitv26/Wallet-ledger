@@ -1,11 +1,15 @@
 package com.ankit.wallet.controller;
 
-import com.ankit.wallet.dto.*;
+import com.ankit.wallet.dto.auth.LoginRequest;
+import com.ankit.wallet.dto.auth.LoginResponse;
+import com.ankit.wallet.dto.auth.RefreshRequest;
+import com.ankit.wallet.dto.auth.RefreshResponse;
+import com.ankit.wallet.dto.auth.SignupRequest;
+import com.ankit.wallet.dto.auth.SignupResponse;
 import com.ankit.wallet.service.AuthService;
 import com.ankit.wallet.service.RefreshService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

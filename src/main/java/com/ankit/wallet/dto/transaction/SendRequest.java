@@ -1,4 +1,4 @@
-package com.ankit.wallet.dto;
+package com.ankit.wallet.dto.transaction;
 
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;

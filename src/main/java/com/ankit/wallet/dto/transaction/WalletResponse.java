@@ -1,5 +1,6 @@
-package com.ankit.wallet.dto;
+package com.ankit.wallet.dto.transaction;
 
+import com.ankit.wallet.dto.auth.UserProfileResponse;
 import lombok.Builder;
 
 @Builder
