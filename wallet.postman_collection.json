@@ -13,10 +13,40 @@
         {
           "name": "send-money",
           "request": {
-            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_159k}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
             "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"receiverId\":2,\r\n    \"amount\":5000\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
             "url": {
-              "raw": ""
+              "raw": "http://localhost:8080/api/v1/wallets/send-money",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "wallets",
+                "send-money"
+              ]
             }
           },
           "response": []
@@ -29,16 +59,112 @@
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{json_web_token_19vr}}",
+                  "value": "{{json_web_token_159k}}",
                   "type": "string"
                 }
               ]
             },
             "method": "GET",
             "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/wallets",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "wallets"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get wallets by id",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_159k}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/wallets/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "wallets",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get balance",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_159k}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/wallets/1/balance",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "wallets",
+                "1",
+                "balance"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "top-up",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0eaf}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"receiverId\":2,\r\n    \"amount\":1000\r\n}",
+              "raw": "{\r\n    \"balance\": 15000\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -60,16 +186,21 @@
             }
           },
           "response": []
-        },
+        }
+      ]
+    },
+    {
+      "name": "transactions",
+      "item": [
         {
-          "name": "get balance",
+          "name": "transaction by id",
           "request": {
             "auth": {
               "type": "bearer",
               "bearer": [
                 {
                   "key": "token",
-                  "value": "{{json_web_token_19vr}}",
+                  "value": "{{json_web_token_0eaf}}",
                   "type": "string"
                 }
               ]
@@ -77,7 +208,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "http://localhost:8080/api/v1/wallets/2/balance",
+              "raw": "http://localhost:8080/api/v1/transaction/1",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -86,9 +217,39 @@
               "path": [
                 "api",
                 "v1",
-                "wallets",
-                "2",
-                "balance"
+                "transaction",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "transaction",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_159k}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/transaction",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "transaction"
               ]
             }
           },
@@ -97,149 +258,134 @@
       ]
     },
     {
-      "name": "get user",
-      "request": {
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{json_web_token_0p9w}}",
-              "type": "string"
+      "name": "user",
+      "item": [
+        {
+          "name": "get user",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0a6b}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/auth/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "1"
+              ]
             }
-          ]
+          },
+          "response": []
         },
-        "method": "GET",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n    \"fName\":\"ankit\",\r\n    \"lName\":\"ojha\",\r\n    \"phone\":1234567891,\r\n    \"email\":\"ankit@email.com\",\r\n    \"password\":\"ankit123\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+        {
+          "name": "addUser",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"fName\":\"bob\",\r\n    \"lName\":\"ille\",\r\n    \"phone\":45454545,\r\n    \"email\":\"bob@email.com\",\r\n    \"password\":\"bob123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/auth/register",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "register"
+              ]
             }
-          }
+          },
+          "response": []
         },
-        "url": {
-          "raw": "http://localhost:8080/api/v1/auth/1",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "v1",
-            "auth",
-            "1"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "addUser",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n    \"fName\":\"ankit\",\r\n    \"lName\":\"ojha\",\r\n    \"phone\":1234567891,\r\n    \"email\":\"ankit@email.com\",\r\n    \"password\":\"ankit123\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n   \"email\":\"bob@email.com\",\r\n   \"password\":\"bob123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
             }
-          }
+          },
+          "response": []
         },
-        "url": {
-          "raw": "http://localhost:8080/api/v1/auth/signup",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "v1",
-            "auth",
-            "signup"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Login",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n   \"email\":\"ankit@email.com\",\r\n    \"password\":\"ankit123\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+        {
+          "name": "refresh",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"refreshToken\": \"8f23448d-3dae-4aa7-8a5f-b21826933082\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/auth/refresh",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "refresh"
+              ]
             }
-          }
-        },
-        "url": {
-          "raw": "http://localhost:8080/api/v1/auth/login",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "v1",
-            "auth",
-            "login"
-          ]
+          },
+          "response": []
         }
-      },
-      "response": []
-    },
-    {
-      "name": "refresh",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": ""
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "transaction",
-      "request": {
-        "auth": {
-          "type": "bearer",
-          "bearer": [
-            {
-              "key": "token",
-              "value": "{{json_web_token_19vr}}",
-              "type": "string"
-            }
-          ]
-        },
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:8080/api/v1/transaction",
-          "protocol": "http",
-          "host": [
-            "localhost"
-          ],
-          "port": "8080",
-          "path": [
-            "api",
-            "v1",
-            "transaction"
-          ]
-        }
-      },
-      "response": []
+      ]
     }
   ],
   "variable": [
@@ -253,6 +399,26 @@
     },
     {
       "key": "json_web_token_19vr",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_1afp",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_1eig",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0a6b",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_159k",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0eaf",
       "secret": true
     }
   ]
