@@ -4,6 +4,7 @@ import com.ankit.wallet.dto.*;
 import com.ankit.wallet.dto.wallte.TopUpRequest;
 import com.ankit.wallet.dto.wallte.TopUpResponse;
 import com.ankit.wallet.service.WalletService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,12 +20,12 @@ public class WalletController {
     private final WalletService service;
 
     @PostMapping("/send-money")
-    public ResponseEntity<SendResponse> send(@RequestBody SendRequest request) {
+    public ResponseEntity<SendResponse> send(@Valid @RequestBody SendRequest request) {
         return ResponseEntity.status(HttpStatus.OK).body(service.send(request));
     }
 
     @PostMapping
-    public ResponseEntity<TopUpResponse> addBalance(@RequestBody TopUpRequest request) {
+    public ResponseEntity<TopUpResponse> addBalance(@Valid @RequestBody TopUpRequest request) {
         return ResponseEntity.ok(service.addBalance(request));
     }
 

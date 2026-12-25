@@ -13,13 +13,16 @@ import com.ankit.wallet.repository.TransferRepository;
 import com.ankit.wallet.repository.UserRepository;
 import com.ankit.wallet.repository.WalletRepository;
 import com.ankit.wallet.service.WalletService;
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.naming.AuthenticationException;
 import java.util.List;
 
 @Service
@@ -47,7 +50,7 @@ public class WalletServiceImpl implements WalletService {
 
         if (sender.getId().equals(receiver.getId()))
             throw new RuntimeException("self transfer is not allow");
-        if (sender.getBalance() < request.amount())
+        if (sender.getBalance() <= request.amount())
             throw new RuntimeException("invalid balance nhi h");
 
         sender.setBalance(sender.getBalance() - request.amount());
@@ -94,9 +97,17 @@ public class WalletServiceImpl implements WalletService {
 
     @Override
     public WalletResponse getWalletById(Long id) {
-        Wallet wallet = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("wallet not found "));
-        User user = wallet.getUser();
+        Authentication authentication = SecurityContextHolder
+                .getContext().getAuthentication();
+
+        String email = authentication.getName();
+        User user = userRepository.findByEmail(email).orElseThrow(() ->
+                new RuntimeException("User not found"));
+
+
+        Wallet wallet = repository.findByIdAndUserId(id, user.getId())
+                .orElseThrow(() -> new EntityNotFoundException("wallet not found"));
+
         UserProfileResponse userProfileResponse = UserProfileResponse.builder()
                 .id(user.getId())
                 .fName(user.getFName())
