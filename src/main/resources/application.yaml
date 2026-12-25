@@ -3,9 +3,9 @@ spring:
     name: wallet-ledger
 
   datasource:
-    url: jdbc:postgresql://127.0.0.1:5433/wallet_db
-    username: user
-    password: pass
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASS}
     hikari:
       maximum-pool-size: 10
       minimum-idle: 5
@@ -26,8 +26,8 @@ spring:
 
   data:
     redis:
-      host: ${REDIS_HOST:127.0.0.1}
-      port: ${REDIS_PORT:6379}
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT}
       timeout: 2s
       repositories:
         enabled: false
@@ -42,4 +42,4 @@ logging:
     org.hibernate.SQL: DEBUG
 jwt:
   secret:
-    key: thisisjwtsecretkeyforincreptingakldsrqaewiorklasdfjadslfkjakldjfkljrhlnlwedr4w65e6r5werer342*9njer
+    key: ${JWT_SECRET}
