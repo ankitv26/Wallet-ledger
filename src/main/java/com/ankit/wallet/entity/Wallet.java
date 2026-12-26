@@ -32,4 +32,7 @@ public class Wallet {
     @JsonFormat(pattern = "dd-MM-yyyy hh:mm:ss a")
     private Instant createdAt;
 
+    @Version
+    private Long version;
+
 }

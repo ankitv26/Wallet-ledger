@@ -21,6 +21,10 @@ public class Transfer {
     private Long senderId;
     private Long receiverId;
     private long amount;
+
+    @Version
+    private Long version;
+
     @CreationTimestamp
     @JsonFormat(pattern = "dd-MM-yyyy hh:mm:ss a")
     @Column(name = "created_at",updatable = false)
